@@ -562,7 +562,7 @@ export default function App() {
 
   return (
     <div
-      className={`min-h-dvh bg-canvas text-ink paper-texture flex flex-col ${scaleClass}`}
+      className={`min-h-dvh text-ink flex flex-col ${scaleClass}`}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
@@ -585,7 +585,7 @@ export default function App() {
             className="font-editorial text-xl sm:text-2xl font-bold tracking-tight whitespace-nowrap shrink-0"
             style={{ color: 'var(--accent-primary)' }}
           >
-            Briefing
+            Chronicles
           </button>
 
           <nav
@@ -1083,7 +1083,7 @@ export default function App() {
               <div className="bg-surface border border-rule rounded-sm p-8 text-center space-y-2">
                 <p className="font-editorial text-xl text-ink">Quiet in this desk today</p>
                 <p className="text-sm text-ink-secondary max-w-md mx-auto">
-                  Briefing never pads an edition. Try switching to Morning Edition or another section for more context.
+                  Chronicles never pads an edition. Try switching to Morning Edition or another section for more context.
                 </p>
               </div>
             )}

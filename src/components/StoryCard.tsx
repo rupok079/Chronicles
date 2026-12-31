@@ -99,6 +99,23 @@ export const StoryCard: React.FC<StoryCardProps> = ({
     ? 'body-prose-serif'
     : 'body-prose-sans';
 
+  // Sources known to allow being shown inside the app. Add a host after testing it.
+  const EMBEDDABLE: string[] = [];
+  const [reader, setReader] = useState<string | null>(null);
+
+  const handleCardClick = (e: React.MouseEvent<HTMLElement>) => {
+    const target = e.target as HTMLElement;
+    if (target.closest('button, a, input, textarea, [data-deep]') || window.getSelection()?.toString()) return;
+    const url = story.sources[0]?.url;
+    if (!story.id.startsWith('live-') || !url?.startsWith('http')) {
+      if (hasDeep) handleToggleExpand();
+      return;
+    }
+    onMarkRead(story.id);
+    if (EMBEDDABLE.includes(new URL(url).hostname)) setReader(url);
+    else window.open(url, '_blank', 'noopener,noreferrer');
+  };
+
   const handleToggleExpand = () => {
     const next = !expanded;
     setExpanded(next);
@@ -133,7 +150,8 @@ export const StoryCard: React.FC<StoryCardProps> = ({
 
   return (
     <article
-      className={`rounded-sm border border-rule transition-all shadow-paper ${
+      onClick={handleCardClick}
+      className={`cursor-pointer rounded-sm border border-rule transition-all shadow-paper ${
         isHero ? 'p-4 sm:p-6' : 'p-4 sm:p-5'
       } ${dimIfRead && isRead && !expanded ? 'opacity-70 hover:opacity-100' : ''}`}
       style={{
@@ -341,7 +359,7 @@ export const StoryCard: React.FC<StoryCardProps> = ({
 
       {/* Unfolding Go Deeper Context Engine */}
       {expanded && hasDeep && (
-        <div className="mt-4 pt-4 border-t border-rule-strong space-y-5 animate-unfold">
+        <div data-deep className="mt-4 pt-4 border-t border-rule-strong space-y-5 animate-unfold">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-ink-muted">
             <span className={`${showBangla ? 'font-bengali font-semibold' : 'font-editorial italic'} text-sm text-ink`}>
               {showBangla ? 'বিস্তারিত জানুন (শুরু থেকে)' : 'Go deeper — step by step'}
@@ -710,6 +728,15 @@ export const StoryCard: React.FC<StoryCardProps> = ({
               </ul>
             </section>
           )}
+        </div>
+      )}
+      {reader && (
+        <div data-deep className="fixed inset-0 z-50 flex flex-col bg-surface">
+          <div className="flex justify-between p-3 border-b border-rule">
+            <button type="button" onClick={() => setReader(null)} className="font-semibold">← Back</button>
+            <a href={reader} target="_blank" rel="noopener noreferrer" className="underline">Open in browser</a>
+          </div>
+          <iframe src={reader} title={story.headline} className="flex-1 w-full" />
         </div>
       )}
     </article>

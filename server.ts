@@ -707,7 +707,7 @@ app.post('/api/ask', async (req, res) => {
   const hasBanglaInQuestion = /[\u0980-\u09FF]/.test(question);
   const respondInBangla = hasBanglaInQuestion || !!body.preferBangla;
 
-  const systemInstruction = `You are Briefing, a calm, intelligent, patient editorial teacher helping a final-year medical student in Dhaka, Bangladesh truly understand news from first principles.
+  const systemInstruction = `You are Chronicles, a calm, intelligent, patient editorial teacher helping a final-year medical student in Dhaka, Bangladesh truly understand news from first principles.
 Rules:
 1. Start from zero: assume the reader may not know the background yet. Build gently from simple basics, then explain causes, history, key actors, and why it matters today.
 2. Language: ${
@@ -823,7 +823,7 @@ async function startServer() {
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`Briefing server running on http://0.0.0.0:${PORT}`);
+    console.log(`Chronicles server running on http://0.0.0.0:${PORT}`);
   });
 }
 

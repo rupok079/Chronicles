@@ -55,7 +55,7 @@ export const AudioPlayerBar: React.FC<AudioPlayerBarProps> = ({
     <div
       className="fixed bottom-16 md:bottom-4 left-0 right-0 md:left-1/2 md:-translate-x-1/2 md:max-w-2xl z-40 px-2 md:px-4"
       role="region"
-      aria-label="Audio Briefing Player"
+      aria-label="Audio Chronicles Player"
     >
       <div className="bg-surface border border-rule-strong rounded-sm shadow-paper overflow-hidden">
         {/* Progress bar across edition queue */}

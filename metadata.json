@@ -1,5 +1,5 @@
 {
-  "name": "Briefing",
+  "name": "Chronicles",
   "description": "A calm, mobile-first editorial PWA delivering morning and evening news editions with deep historical, geopolitical, and cultural context for readers in Bangladesh and beyond.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]

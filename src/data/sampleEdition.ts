@@ -1011,7 +1011,7 @@ export const SAMPLE_STORIES: StoryItem[] = [
     timeLabel: 'Evergreen · Read',
     readMinutes: 5,
     sources: [
-      { name: 'Briefing Library', url: '#' },
+      { name: 'Chronicles Library', url: '#' },
     ],
     tags: ['Reading', 'History', 'Study'],
     deep: {
@@ -1019,7 +1019,7 @@ export const SAMPLE_STORIES: StoryItem[] = [
         { year: '1685', event: 'John Locke publishes a simple alphabetical indexing method for commonplace notebooks.', certainty: 'fact' },
       ],
       whatToWatch: [
-        { text: 'Use Briefing’s Save button and upcoming Knowledge Notebook (Stage 8) to build your own modern commonplace book.', certainty: 'analysis' },
+        { text: 'Use Chronicles’s Save button and upcoming Knowledge Notebook (Stage 8) to build your own modern commonplace book.', certainty: 'analysis' },
       ],
     },
   },
@@ -1226,7 +1226,7 @@ export const SAMPLE_STORIES: StoryItem[] = [
     timeLabel: '6:30 PM BST',
     readMinutes: 4,
     sources: [
-      { name: 'Briefing Desk', url: '#' },
+      { name: 'Chronicles Desk', url: '#' },
       { name: 'Reuters', url: 'https://www.reuters.com' },
     ],
     image: {

@@ -518,7 +518,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
           <section className="p-4 bg-surface border border-rule rounded-sm space-y-3">
             <h3 className="small-caps text-xs font-semibold text-ink">Your API keys</h3>
             <p className="text-[11px] text-ink-muted leading-relaxed">
-              Keys are saved on this device and sent to the Briefing server only to make your own requests.
+              Keys are saved on this device and sent to the Chronicles server only to make your own requests.
               News works without any key. Questions need a Gemini key from aistudio.google.com.
             </p>
             {([['gemini', 'Gemini key'], ['gnews', 'GNews key (optional)'], ['newsapi', 'NewsAPI key (optional)']] as const).map(

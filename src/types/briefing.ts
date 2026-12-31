@@ -4,17 +4,7 @@ export type EditionKey = 'morning' | 'evening' | 'earlier';
 
 export type DepthLevel = 'short' | 'standard' | 'deep';
 
-export type ThemeMode =
-  | 'spring'
-  | 'summer'
-  | 'monsoon'
-  | 'autumn'
-  | 'late-autumn'
-  | 'winter'
-  | 'parchment'
-  | 'midnight'
-  | 'indigo-dusk'
-  | 'auto';
+export type ThemeMode = 'spring' | 'summer' | 'winter' | 'monsoon' | 'autumn' | 'midnight';
 
 export type TextSize = 'small' | 'medium' | 'large';
 

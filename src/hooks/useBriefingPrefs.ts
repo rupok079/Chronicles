@@ -6,7 +6,7 @@ import { getBangladeshSeasonKey } from '../utils/banglaCalendar';
 const STORAGE_KEY = 'briefing_prefs_v1';
 
 export const DEFAULT_PREFS: BriefingPreferences = {
-  theme: 'auto',
+  theme: 'spring',
   depth: 'standard',
   textSize: 'medium',
   bodyFont: 'sans',
@@ -43,31 +43,15 @@ function getDhakaHour(): number {
   }
 }
 
-export function resolveActiveTheme(theme: BriefingPreferences['theme']): Exclude<BriefingPreferences['theme'], 'auto'> {
-  if (theme === 'auto') {
-    const dhakaHour = getDhakaHour();
-    if (dhakaHour < 6 || dhakaHour >= 18) return 'indigo-dusk';
-    return getBangladeshSeasonKey();
-  }
+export function resolveActiveTheme(theme: BriefingPreferences['theme']): BriefingPreferences['theme'] {
   return theme;
 }
 
 export function resolveIsDark(theme: BriefingPreferences['theme']): boolean {
-  const active = resolveActiveTheme(theme);
-  return active === 'midnight' || active === 'indigo-dusk';
+  return theme === 'midnight';
 }
 
-const THEME_META_COLOR: Record<Exclude<BriefingPreferences['theme'], 'auto'>, string> = {
-  spring: '#F2FBF5',
-  summer: '#FFF9EC',
-  monsoon: '#ECF7FC',
-  autumn: '#F1F7FF',
-  'late-autumn': '#FFF5E8',
-  winter: '#F5F2FC',
-  parchment: '#FAF4E8',
-  midnight: '#121722',
-  'indigo-dusk': '#13152E',
-};
+const THEME_META_COLOR: Record<BriefingPreferences['theme'], string> = { spring: '#ffc2d4', summer: '#ffd23f', winter: '#cbb8ff', monsoon: '#7fdcef', autumn: '#ffab8a', midnight: '#0b1050' };
 
 export function useBriefingPrefs() {
   const [prefs, setPrefs] = useState<BriefingPreferences>(() => {
@@ -86,13 +70,9 @@ export function useBriefingPrefs() {
       const validSources = Array.isArray(parsed.enabledSources)
         ? parsed.enabledSources.filter((id) => DEFAULT_ENABLED_SOURCES.includes(id))
         : DEFAULT_ENABLED_SOURCES;
-      const validThemes: BriefingPreferences['theme'][] = [
-        'spring', 'summer', 'monsoon', 'autumn', 'late-autumn', 'winter', 'parchment', 'midnight', 'indigo-dusk', 'auto',
-      ];
-      let savedTheme: BriefingPreferences['theme'] = parsed.theme ?? 'auto';
-      if ((savedTheme as string) === 'terracotta') savedTheme = 'late-autumn';
-      if ((savedTheme as string) === 'botanical') savedTheme = 'spring';
-      if (!validThemes.includes(savedTheme)) savedTheme = 'auto';
+      const validThemes: BriefingPreferences['theme'][] = ['spring', 'summer', 'winter', 'monsoon', 'autumn', 'midnight'];
+      let savedTheme: BriefingPreferences['theme'] = parsed.theme ?? 'spring';
+      if (!validThemes.includes(savedTheme)) savedTheme = 'spring';
       return {
         ...DEFAULT_PREFS,
         ...parsed,

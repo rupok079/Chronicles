@@ -99,7 +99,7 @@ export const LearnView: React.FC<LearnViewProps> = ({ isDark, bodyFont, hideImag
                   />
                 </div>
                 <figcaption className="mt-1.5 text-[11px] text-ink-muted flex justify-between">
-                  <span>Study desk watercolour · Briefing library</span>
+                  <span>Study desk watercolour · Chronicles library</span>
                   <span className="small-caps">AI illustration</span>
                 </figcaption>
               </figure>

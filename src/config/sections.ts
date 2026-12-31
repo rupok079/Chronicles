@@ -258,16 +258,12 @@ export const GENERATED_ASSETS = {
 };
 
 export const THEME_OPTIONS = [
-  { id: 'spring', label: 'বসন্ত · Spring', bg: '#f2fbf5', swatches: ['#d93850', '#f59e0b', '#0c8a5e', '#1573c4'], isDark: false },
-  { id: 'summer', label: 'গ্রীষ্ম · Summer', bg: '#fff9ec', swatches: ['#e05300', '#f59e0b', '#c9184a', '#008088'], isDark: false },
-  { id: 'monsoon', label: 'বর্ষা · Monsoon', bg: '#ecf7fc', swatches: ['#00778e', '#2d4fc7', '#c83e6b', '#cf8200'], isDark: false },
-  { id: 'autumn', label: 'শরৎ · Autumn', bg: '#f1f7ff', swatches: ['#1463cc', '#0d857b', '#bc2870', '#f59e0b'], isDark: false },
-  { id: 'late-autumn', label: 'হেমন্ত · Harvest', bg: '#fff5e8', swatches: ['#cf431b', '#e09f00', '#0b787d', '#7b2d6e'], isDark: false },
-  { id: 'winter', label: 'শীত · Winter', bg: '#f5f2fc', swatches: ['#b02068', '#5b34c2', '#0c7d63', '#d98200'], isDark: false },
-  { id: 'parchment', label: 'Parchment', bg: '#faf4e8', swatches: ['#9e2a3b', '#e07a14', '#0e747c', '#3948a0'], isDark: false },
-  { id: 'midnight', label: 'Midnight', bg: '#121722', swatches: ['#e06d80', '#f0be59', '#52c0ca', '#90a4f5'], isDark: true },
-  { id: 'indigo-dusk', label: 'Indigo Dusk', bg: '#13152e', swatches: ['#f07298', '#f7c348', '#49d1d8', '#a5b0ff'], isDark: true },
-  { id: 'auto', label: 'Auto Season', bg: 'linear-gradient(135deg, #d93850 0%, #f59e0b 35%, #00778e 70%, #5b34c2 100%)', swatches: ['#d93850', '#00778e', '#cf431b', '#5b34c2'], isDark: false },
+  { id: 'spring', label: 'Spring Blossom · বসন্ত বাহার', bg: '#ffc2d4', swatches: ['#b80f4e', '#8a5200', '#00695c', '#2b3ea8'], isDark: false },
+  { id: 'summer', label: 'Mango Sunshine · আমের রোদ', bg: '#ffd23f', swatches: ['#b33a00', '#7a4a00', '#005f66', '#2438a6'], isDark: false },
+  { id: 'winter', label: 'Winter Lavender · শীতের কুয়াশা', bg: '#cbb8ff', swatches: ['#4b1fa6', '#7a4d00', '#00655a', '#283593'], isDark: false },
+  { id: 'monsoon', label: 'Monsoon Lagoon · বর্ষার নীল', bg: '#7fdcef', swatches: ['#00527a', '#7a4d00', '#005f56', '#27348b'], isDark: false },
+  { id: 'autumn', label: 'Sunset Coral · গোধূলি', bg: '#ffab8a', swatches: ['#9c2a0b', '#6f4300', '#00584f', '#33268c'], isDark: false },
+  { id: 'midnight', label: 'Midnight Neon · রাতের আলো', bg: '#0b1050', swatches: ['#ff7aa8', '#ffd166', '#4fe0d0', '#a9b4ff'], isDark: true },
 ] as const;
 
 export const NEWS_PORTALS = [

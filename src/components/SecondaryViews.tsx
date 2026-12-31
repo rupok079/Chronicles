@@ -306,7 +306,7 @@ export const SearchView: React.FC<SearchViewProps> = ({
         <div>
           <div className="small-caps text-xs text-ink-muted font-semibold">Archive &amp; Index</div>
           <h1 className="font-editorial text-3xl sm:text-4xl font-semibold text-ink mt-1">
-            Search Briefing
+            Search Chronicles
           </h1>
         </div>
 

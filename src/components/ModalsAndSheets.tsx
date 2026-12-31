@@ -150,7 +150,7 @@ export const AskSheet: React.FC<AskSheetProps> = ({
           <p className="text-xs text-ink-muted leading-relaxed">
             {preferBangla
               ? 'যেকোনো প্রশ্ন করুন—একদম শুরু থেকে সহজ বাংলায় ব্যাখ্যা ও নির্ভরযোগ্য সূত্রসহ উত্তর পাবেন।'
-              : 'Ask anything about this story—Briefing answers step by step from the basics using grounded web search.'}
+              : 'Ask anything about this story—Chronicles answers step by step from the basics using grounded web search.'}
           </p>
 
           <div className="flex flex-wrap gap-2">
@@ -262,7 +262,7 @@ export const ShareSheet: React.FC<ShareSheetProps> = ({ story, onClose }) => {
   if (!story) return null;
 
   const section = SECTION_MAP[story.section];
-  const shareText = `${story.headline}\n\n${story.summary}\n\n— Briefing (${section.shortName})`;
+  const shareText = `${story.headline}\n\n${story.summary}\n\n— Chronicles (${section.shortName})`;
 
   const handleCopy = async () => {
     try {
@@ -297,7 +297,7 @@ export const ShareSheet: React.FC<ShareSheetProps> = ({ story, onClose }) => {
 
         <div className="p-5 border border-rule-strong bg-canvas rounded-sm space-y-3">
           <div className="flex items-center justify-between text-[11px] text-ink-muted small-caps">
-            <span>Briefing</span>
+            <span>Chronicles</span>
             <span>{section.shortName}</span>
           </div>
           <h4 className="font-editorial text-xl font-semibold text-ink leading-snug">
@@ -329,7 +329,7 @@ export const PWAInstallButton: React.FC = () => {
   if (isInstalled) {
     return (
       <div className="text-xs text-ink-muted">
-        Briefing is installed on this device.
+        Chronicles is installed on this device.
       </div>
     );
   }
@@ -342,7 +342,7 @@ export const PWAInstallButton: React.FC = () => {
         className="w-full min-h-[44px] flex items-center justify-center gap-2 rounded-sm bg-accent-primary text-white text-sm font-medium hover:opacity-90 transition-opacity"
       >
         <Download className="w-4 h-4" />
-        <span>Add Briefing to Home Screen</span>
+        <span>Add Chronicles to Home Screen</span>
       </button>
     );
   }
@@ -368,12 +368,12 @@ export const PWAInstallButton: React.FC = () => {
               onClick={(e) => e.stopPropagation()}
             >
               <h4 className="font-editorial text-lg font-semibold text-ink">
-                Install Briefing on iOS
+                Install Chronicles on iOS
               </h4>
               <p className="text-sm text-ink-secondary leading-relaxed">
                 1. Tap the <strong>Share</strong> icon in Safari.<br />
                 2. Choose <strong>Add to Home Screen</strong>.<br />
-                3. Briefing will open in full portrait reading mode.
+                3. Chronicles will open in full portrait reading mode.
               </p>
               <button
                 type="button"
@@ -391,7 +391,7 @@ export const PWAInstallButton: React.FC = () => {
 
   return (
     <p className="text-xs text-ink-muted leading-relaxed">
-      Open Briefing in Chrome on Android or Safari on iPhone to add it to your home screen for offline reading.
+      Open Chronicles in Chrome on Android or Safari on iPhone to add it to your home screen for offline reading.
     </p>
   );
 };
